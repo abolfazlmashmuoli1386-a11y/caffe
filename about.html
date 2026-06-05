@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>درباره ما | MOCHA</title>
+    <link rel="stylesheet" href="/style/about.css">
+</head>
+<body>
+<style>:root {
+    --primary-color: #2b1a12;
+    --bg-color: #f5ece1;
+    --accent-color: #e4c59e;
+    --white: #ffffff;
+}
+@font-face {
+    font-family: 'IranianSans';
+    src: url('../font/IranianSans.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+* {
+    font-family: 'IranianSans', sans-serif !important;
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg-color);
+    color: var(--primary-color);
+    font-family: 'Segoe UI';
+}
+
+.about-hero {
+    height: 60vh;
+    background:
+        linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+        url('/photo/d837fa397eb0e605b9af23349959ef4e.jpg') center/cover;
+    text-align: center;
+    padding-top: 150px;
+    color: white;
+}
+
+.mission {
+    background: #faf8f6;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.story {
+    margin: 80px auto;
+    display: flex;
+    max-width: 1000px;
+    align-items: center;
+    gap: 40px;
+}
+
+.story img {
+    width: 45%;
+    border-radius: 12px;
+}
+
+.values {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.value-cards {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.value-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    width: 250px;
+    box-shadow: 0 4px 10px #0001;
+}
+
+.team {
+    padding: 60px 20px;
+    background: #faf8f6;
+    text-align: center;
+}
+
+.team-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.team-card {
+    background: white;
+    padding: 20px;
+    width: 210px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px #0002;
+}
+
+.team-card img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* Footer */
+footer {
+    margin-top: 8%;
+    background: #1a0f0a;
+    color: #a0a0a0;
+    padding: 50px ;
+}
+
+.footer-cols {
+    display: flex;
+    justify-content: space-between;
+}
+
+.footer-col h4 {
+    color: white;
+    margin-bottom: 20px;
+}
+/* hamburger */
+.hamburger{
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.hamburger span{
+    width: 25px;
+    height: 3px;
+    background: white;
+    transition: 0.3s;
+}
+
+/* وقتی اسکرول شد */
+header.scrolled .hamburger span{
+    background: black;
+}
+
+
+/* mobile menu */
+@media (max-width:768px){
+  
+
+    .nav a{
+        color: black;
+        font-size: 18px;
+    }
+
+    .nav.active{
+        right: 0;
+    }
+}
+
+/* =========================
+   Responsive Improvements
+   چون موبایل هم آدمه :)
+========================= */
+
+/* Tablet */
+@media (max-width: 992px) {
+
+
+    .about-hero {
+        height: 50vh;
+        padding: 140px 20px 0;
+    }
+
+    .story {
+        flex-direction: column;
+        text-align: center;
+        padding: 0 20px;
+    }
+
+    .story img {
+        width: 100%;
+        max-width: 500px;
+    }
+
+    .value-cards {
+        flex-wrap: wrap;
+    }
+
+    .team-grid {
+        flex-wrap: wrap;
+    }
+
+    .footer-cols {
+        flex-wrap: wrap;
+        gap: 40px;
+    }
+
+    .footer-col {
+        width: 45%;
+    }
+}
+
+
+/* Mobile */
+@media (max-width: 768px) {
+
+  
+    .about-hero {
+        height: 45vh;
+        padding: 160px 20px 0;
+    }
+
+    .about-hero h1 {
+        font-size: 32px;
+    }
+
+    .about-hero p {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .mission,
+    .values,
+    .team {
+        padding: 50px 15px;
+    }
+
+    .story {
+        margin: 50px auto;
+        gap: 25px;
+    }
+
+    .story-text {
+        padding: 0 10px;
+    }
+
+    .value-cards {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .value-card {
+        width: 90%;
+        max-width: 350px;
+    }
+
+    .team-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .team-card {
+        width: 90%;
+        max-width: 320px;
+    }
+
+    footer {
+        padding: 40px 20px;
+        text-align: center;
+      
+
+    }
+
+    .footer-cols {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .footer-col {
+        width: 100%;
+    }
+}
+
+
+/* Small Phones */
+@media (max-width: 480px) {
+
+   
+
+    .about-hero {
+        height: 40vh;
+        padding-top: 170px;
+    }
+
+    .about-hero h1 {
+        font-size: 26px;
+    }
+
+    .about-hero p {
+        font-size: 14px;
+    }
+
+    .mission h2,
+    .values h2,
+    .team h2 {
+        font-size: 24px;
+    }
+
+    .mission p,
+    .story p,
+    .value-card p,
+    .team-card p {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .value-card,
+    .team-card {
+        padding: 18px;
+    }
+
+    .team-card img {
+        height: 220px;
+    }
+
+    footer {
+        padding: 35px 15px;
+    }
+}
+</style>
+<header>
+
+<h2>MOCHA</h2>
+
+<nav class="nav">
+<a href="#">خانه</a>
+<a href="#">محصولات</a>
+<a href="#">درباره ما</a>
+<a href="#">تماس</a>
+
+ <div>       <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+
+        <span class="cart-badge">0</span></div>
+
+
+</nav>
+    <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</header>
+<!-- Hero Section -->
+<section class="about-hero">
+    <h1>داستان ما از یک فنجان شروع شد…</h1>
+    <p>هر جرعه‌ای که می‌نوشید نتیجه عشق، تخصص و ساعت‌ها برشته‌کاری با دقت است.</p>
+</section>
+
+<!-- Mission Section -->
+<section class="mission">
+    <div class="container">
+        <h2>ماموریت ما</h2>
+        <p>
+            ما در MOCHA باور داریم که قهوه فقط یک نوشیدنی نیست؛ یک تجربه است.
+            هدف ما ساختن تجربه‌ای گرم، صمیمی و باکیفیت برای هر مشتری است.
+        </p>
+    </div>
+</section>
+
+<!-- Story Section -->
+<section class="story">
+    <div class="story-content">
+        <h2>از کجا شروع کردیم؟</h2>
+        <p>
+            ما کار خود را با یک دستگاه قهوه‌ساز کوچک و رؤیای بزرگ شروع کردیم.
+            امروز صدها مشتری روزانه طعم قهوه‌های ما را تجربه می‌کنند.
+        </p>
+    </div>
+    <img src="/photo/1c2eff81-2c18-428d-952b-32ec3ca24ccd (1).png" alt="Our Story">
+</section>
+
+<!-- Values Section -->
+<section class="values">
+    <h2>ارزش‌های ما</h2>
+    <div class="value-cards">
+        <div class="value-card">
+            <h3>کیفیت بی‌نظیر</h3>
+            <p>ما از دانه‌های ۱۰۰٪ عربیکا با بهترین درجه رست استفاده می‌کنیم.</p>
+        </div>
+        <div class="value-card">
+            <h3>صداقت</h3>
+            <p>تمام محصولات ما دقیقاً همانی هستند که نوشته‌ایم؛ بدون اغراق.</p>
+        </div>
+        <div class="value-card">
+            <h3>تجربه مشتری</h3>
+            <p>ما مشتری را مهمان خانه خودمان می‌دانیم.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Team Section -->
+<section class="team">
+    <h2>تیم ما</h2>
+    <div class="team-grid">
+        <div class="team-card">
+            <img src="/photo/84b9f59473d6f088fddb1c5c37f06556.jpg" alt="">
+            <h3>نرگش حسنی</h3>
+            <p>سر باریستا</p>
+        </div>
+        <div class="team-card">
+            <img src="/photo/9bda024e50b719387cd088d57f176ae6.jpg" alt="">
+            <h3>علی امینی</h3>
+            <p>مدیر شعبه</p>
+        </div>
+        <div class="team-card">
+            <img src="/photo/f85c594addde22b9cdfee3f2089ee35e.jpg" alt="">
+            <h3>مونا علیزاده</h3>
+            <p>بنیان‌گذار</p>
+        </div>
+    </div>
+</section>
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-cols">
+            <div class="footer-col">
+                <h3>قهوه</h3>
+            </div>
+            <div class="footer-col">
+                <h4>حریم خصوصی</h4>
+                <p>شرایط استفاده</p>
+                <p>سیاست حفظ حریم خصوصی</p>
+                <p>کوکی‌ها</p>
+            </div>
+            <div class="footer-col">
+                <h4>خدمات</h4>
+                <p>فروشگاه</p>
+                <p>سفارش از قبل</p>
+                <p>منو</p>
+            </div>
+            <div class="footer-col">
+                <h4>اطلاعات</h4>
+                <p>پیدا کردن شعبه</p>
+                <p>درباره ما</p>
+                <p>داستان ما</p>
+            </div>
+            <div class="footer-col">
+                <h4>شبکه‌های اجتماعی</h4>
+                <div class="social-icons">
+                    <i class="fab fa-twitter"></i>
+                    <i class="fab fa-facebook"></i>
+                    <i class="fab fa-instagram"></i>
+                    <i class="fab fa-linkedin"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+</script>
+<script>window.addEventListener("scroll", function () {
+    const header = document.querySelector("header");
+    if (window.scrollY > 50) {
+        header.classList.add("scrolled");
+    } else {
+        header.classList.remove("scrolled");
+    }
+});</script>
+<script>const hamburger = document.getElementById("hamburger");
+const navMenu = document.getElementById("navMenu");
+
+hamburger.addEventListener("click", () => {
+    navMenu.classList.toggle("active");
+});
+</script>
+</body>
+</html>

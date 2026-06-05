@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سبد خرید | MOCHA</title>
+<link rel="stylesheet" href="/style/cart.css">
+</head>
+<style>/* 1. تعریف فونت */
+@font-face {
+    font-family: 'IranianSans';
+    src: url('../font/IranianSans.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* 2. متغیرهای سراسری برای مدیریت رنگ و تم */
+:root {
+    --primary: #4a342a;      /* قهوه‌ای تیره */
+    --accent: #b58d6e;       /* طلایی مات */
+    --bg-light: #f9f7f4;     /* کرم روشن */
+    --text-dark: #2d2a29;    /* مشکی مایل به قهوه‌ای */
+    --white: #ffffff;
+    --danger: #d9534f;
+    --shadow-soft: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'IranianSans', sans-serif;
+}
+
+body {
+    background: var(--bg-light);
+    direction: rtl;
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+/* 3. هدر مدرن */
+header {
+
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 1px 5px rgba(0,0,0,0.05);
+    z-index: 999;
+}
+
+header h2 { color: var(--primary); }
+
+.nav { display: flex; align-items: center; gap: 40px; }
+header nav a { color: var(--text-dark); text-decoration: none; transition: 0.3s; }
+header nav a:hover { color: var(--accent); }
+
+/* 4. همبرگری (موبایل) */
+.menu-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+.menu-toggle span { width: 28px; height: 3px; background: var(--text-dark); border-radius: 5px; }
+
+/* 5. سبد خرید - بخش محصولات */
+.cart-header { background: var(--primary); color: white; padding: 40px 8%; text-align: center; }
+
+.cart-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    padding: 0 20px;
+}
+
+.cart-item {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    transition: 0.3s;
+}
+
+.cart-title { font-weight: bold; font-size: 1.1rem; }
+.cart-price { color: var(--accent); font-weight: 600; }
+
+.qty-btn {
+    width: 35px; height: 35px;
+    border: 1px solid #eee;
+    background: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.qty-btn:hover { background: var(--primary); color: #fff; }
+
+.remove-btn {
+    border: none; background: transparent; color: var(--danger);
+    cursor: pointer; margin-right: 15px; font-size: 0.9rem;
+}
+
+/* 6. خلاصه سبد خرید */
+.cart-summary {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-soft);
+    height: fit-content;
+    position: sticky;
+    top: 100px;
+}
+
+.checkout-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    font-weight: bold;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+.checkout-btn:hover { background: var(--accent); }
+/* 7. فوتر */
+footer {
+    margin-top: 100px;
+    background: #1a0f0a;
+    color: #a0a0a0;
+    padding: 60px 8%;
+    margin-bottom: 0;
+    
+}
+
+.footer-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; }
+.footer-col h4 { color: #fff; margin-bottom: 25px; border-bottom: 2px solid var(--accent); display: inline-block; padding-bottom: 5px; }
+
+/* 8. واکنش‌گرایی */
+@media (max-width: 768px) {
+    .menu-toggle { display: flex; }
+    .nav {
+        position: fixed; top: 70px; right: -100%;
+        height: 100vh; width: 250px;
+        background: var(--primary);
+        flex-direction: column; padding: 40px;
+        transition: 0.4s ease;
+    }
+    .nav.active { right: 0; }
+    .nav a { color: white; width: 100%; text-align: center; }
+    .cart-container { grid-template-columns: 1fr; }
+}
+</style>
+<body>
+
+<header>
+
+<h2 class="logo">MOCHA</h2>
+
+<div class="menu-toggle" id="menu-toggle">
+<span></span>
+<span></span>
+<span></span>
+</div>
+
+<nav class="nav" id="nav">
+
+<a href="#">خانه</a>
+<a href="#">محصولات</a>
+<a href="#">درباره ما</a>
+<a href="#">تماس</a>
+
+<div class="cart">
+
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="9" cy="21" r="1"></circle>
+<circle cx="20" cy="21" r="1"></circle>
+<path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+</svg>
+
+<span class="cart-badge">0</span>
+
+</div>
+
+</nav>
+
+</header>
+
+
+<main>
+
+<section class="cart-container">
+
+<div class="cart-items" id="cart-items">
+<!-- آیتم‌های سبد خرید اینجا ساخته می‌شوند -->
+</div>
+
+<div class="cart-summary">
+
+<h3>جمع کل</h3>
+
+<p id="total-price">0 تومان</p>
+
+<button class="checkout-btn" type="button">
+ثبت سفارش
+</button>
+
+</div>
+
+</section>
+
+</main>
+
+
+<footer>
+
+<div class="footer-cols">
+
+<div class="footer-col">
+<h3>قهوه</h3>
+</div>
+
+<div class="footer-col">
+<h4>حریم خصوصی</h4>
+<p>شرایط استفاده</p>
+<p>سیاست حفظ حریم خصوصی</p>
+<p>کوکی‌ها</p>
+</div>
+
+<div class="footer-col">
+<h4>خدمات</h4>
+<p>فروشگاه</p>
+<p>سفارش از قبل</p>
+<p>منو</p>
+</div>
+
+<div class="footer-col">
+<h4>اطلاعات</h4>
+<p>پیدا کردن شعبه</p>
+<p>درباره ما</p>
+<p>داستان ما</p>
+</div>
+
+<div class="footer-col">
+<h4>شبکه‌های اجتماعی</h4>
+
+<div class="social-icons">
+<i class="fab fa-twitter"></i>
+<i class="fab fa-facebook"></i>
+<i class="fab fa-instagram"></i>
+<i class="fab fa-linkedin"></i>
+</div>
+
+</div>
+
+</div>
+
+</footer>
+
+<script src="/js/cart.js"></script>
+
+<script>
+
+const menuToggle = document.getElementById("menu-toggle");
+const nav = document.getElementById("nav");
+
+menuToggle.addEventListener("click", () => {
+nav.classList.toggle("active");
+});
+
+</script>
+
+</body>
+</html>
+<script>
+const cartContainer = document.getElementById("cart-items");
+const totalPrice = document.getElementById("total-price");
+const cartBadge = document.querySelector(".cart-badge");
+
+let cart = [];
+
+try {
+  cart = JSON.parse(localStorage.getItem("cart")) || [];
+} catch (error) {
+  cart = [];
+}
+
+function saveCart() {
+  localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+function formatPrice(price) {
+  return price.toLocaleString("fa-IR") + " تومان";
+}
+
+function updateBadge() {
+  const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+  cartBadge.textContent = totalItems;
+}
+
+function renderCart() {
+  cartContainer.innerHTML = "";
+
+  if (cart.length === 0) {
+    cartContainer.innerHTML = "<p>سبد خرید شما خالی است 🛒</p>";
+    totalPrice.textContent = formatPrice(0);
+    updateBadge();
+    return;
+  }
+
+  let total = 0;
+
+  cart.forEach((item, index) => {
+    const itemTotal = item.price * item.quantity;
+    total += itemTotal;
+
+    const div = document.createElement("div");
+    div.classList.add("cart-item");
+
+    div.innerHTML = `
+      <img src="${item.image}" width="80" alt="${item.title}">
+      <div class="cart-info">
+        <h3>${item.title}</h3>
+        <p>قیمت: ${formatPrice(item.price)}</p>
+        <p>جمع: ${formatPrice(itemTotal)}</p>
+      </div>
+      <div class="cart-actions">
+        <button class="decrease">-</button>
+        <span>${item.quantity}</span>
+        <button class="increase">+</button>
+        <button class="remove">حذف</button>
+      </div>
+    `;
+
+    div.querySelector(".increase").addEventListener("click", () => {
+      cart[index].quantity++;
+      renderCart();
+    });
+
+    div.querySelector(".decrease").addEventListener("click", () => {
+      if (cart[index].quantity > 1) {
+        cart[index].quantity--;
+      } else {
+        cart.splice(index, 1);
+      }
+      renderCart();
+    });
+
+    div.querySelector(".remove").addEventListener("click", () => {
+      cart.splice(index, 1);
+      renderCart();
+    });
+
+    cartContainer.appendChild(div);
+  });
+
+  totalPrice.textContent = formatPrice(total);
+  updateBadge();
+  saveCart();
+}
+
+renderCart();
+</script>
+>
+
+</body>
+</html>

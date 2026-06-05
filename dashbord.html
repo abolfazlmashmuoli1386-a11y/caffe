@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>داشبورد کاربری</title>
+    <link rel="stylesheet" href="/style/dashbord.css">
+    <!-- فونت‌های مورد نیاز (مثلا فونت ایران سنس یا وزیر) -->
+    <style>
+        /* استایل‌های اولیه فونت */
+        body {
+            font-family: 'Vazir', sans-serif;
+        }
+    </style>
+</head>
+<style>/* General Styles & Reset */
+:root {
+    --primary-color: #6F4E37; /* قهوه‌ای تیره */
+    --secondary-color: #A0522D; /* قهوه‌ای متوسط */
+    --accent-color: #D2B48C; /* کرم/بژ روشن */
+    --text-color: #333;
+    --light-text-color: #fff;
+    --danger-color: #dc3545;
+    --background-color: #f8f4f0; /* کرم روشن */
+    --card-background: #fff;
+    --border-color: #ddd;
+}
+
+body {
+    margin: 0;
+    font-family: 'Vazir', sans-serif;
+    direction: rtl;
+    line-height: 1.6;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    padding-top: 60px; /* فضای هدر */
+}
+/* header */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+max-height: 10%;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgb(255, 255, 255);
+    box-shadow: 0 0 3px;
+    z-index: 999;
+}
+
+header h2{
+    color: #000000;
+    margin-right: 50px;
+}
+
+.nav{
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+header nav a {
+    color: #000000;
+    transition: color 0.3s ease;
+    text-decoration: none;
+}
+
+header nav a:hover{
+    color: #8b5e3c;
+}
+
+header nav svg {
+    transition: stroke 0.3s ease;
+}
+
+.cart-badge{
+    color: #000000;
+}
+
+header svg{
+    color: #000000;
+}
+
+.cart{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* همبرگری */
+.menu-toggle{
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.menu-toggle span{
+    width: 28px;
+    height: 3px;
+    background: black;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+@media (max-width: 768px){
+    header{
+        height: 5%;
+    }
+    .menu-toggle{
+        display: flex;
+    }
+
+    .nav{
+        position: fixed;
+        top: 70px;
+        right: -100%;
+        height: 90%;
+        flex-direction: column;
+        background: white;
+        width: 250px;
+        padding: 30px;
+        gap: 20%;
+        gap: 25px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        transition: right 0.4s ease;
+        background-color: #343232;
+    box-shadow: 4px 50px 50px#41260a;
+}
+    .nav span{
+        color: #fff;
+    }
+    .nav svg{
+        color: #ffffff;
+    }
+.nav a{
+    color: #ffffff;
+    text-align: center;
+    background-color: #41260a;
+    border-radius: 10px;
+    width: 100%;
+    box-shadow: 4px 5px 50px #41260a;
+    margin: 5%;
+    padding: 2%;
+    -webkit-border-radius: 10px;
+    -moz-border-radius: 10px;
+    -ms-border-radius: 10px;
+    -o-border-radius: 10px;
+}
+    .nav.active{
+        right: 0;
+    }
+}
+
+.dashboard-header {
+    background-color: var(--primary-color);
+    color: var(--light-text-color);
+    padding: 10px 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dashboard-header h1 {
+    margin: 0;
+    font-size: 1.5em;
+}
+
+.dashboard-header nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+}
+
+.dashboard-header nav li {
+    margin-left: 20px;
+}
+
+.dashboard-header nav a {
+    color: var(--light-text-color);
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.dashboard-header nav a:hover {
+    color: var(--accent-color);
+}
+
+.dashboard-main {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.dashboard-section {
+    background-color: var(--card-background);
+    border-radius: 8px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.dashboard-section h2 {
+    color: var(--secondary-color);
+    margin-top: 0;
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+}
+
+/* Form Styles */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group input[type="password"],
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    box-sizing: border-box; /* مهم برای محاسبه عرض */
+    font-family: 'Vazir', sans-serif;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.password-group label {
+    margin-top: 15px; /* فاصله بیشتر بین فیلدهای رمز عبور */
+}
+
+.password-group input {
+    margin-bottom: 10px;
+}
+
+/* Button Styles */
+.btn {
+    background-color: var(--secondary-color);
+    color: var(--light-text-color);
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    font-family: 'Vazir', sans-serif;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+    background-color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+.btn-small {
+    padding: 8px 15px;
+    font-size: 0.9em;
+}
+
+.btn-danger {
+    background-color: var(--danger-color);
+}
+
+.btn-danger:hover {
+    background-color: #c82333;
+}
+
+/* Order List Styles */
+.order-list, .order-tracking-list, .address-list, .favorite-list {
+    margin-top: 20px;
+}
+
+.order-item, .order-tracking-item, .address-item, .favorite-item {
+    background-color: var(--background-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap; /* برای ریسپانسیو بودن */
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+
+.order-item p, .order-tracking-item p, .address-item p {
+    margin: 5px 0;
+    flex-basis: 100%; /* در موبایل همه در یک خط */
+}
+
+.order-item p:last-child, .order-tracking-item p:last-child, .address-item p:last-child {
+    margin-bottom: 0;
+}
+
+.order-item strong, .order-tracking-item strong, .address-item strong {
+    color: var(--primary-color);
+}
+
+.order-tracking-item {
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.tracking-progress {
+    width: 100%;
+    background-color: #e0e0e0;
+    border-radius: 5px;
+    height: 10px;
+    overflow: hidden;
+    margin: 10px 0;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: var(--secondary-color);
+    border-radius: 5px;
+    transition: width 0.5s ease-in-out;
+}
+
+/* Address Management */
+.address-item {
+    justify-content: flex-start;
+}
+.address-item p {
+    margin-left: 20px; /* فاصله بین آیتم های آدرس */
+    flex-basis: auto; /* اجازه می ده عرضشون متفاوت باشه */
+}
+.address-item button {
+    margin-left: 10px;
+    margin-right: 0; /* آدرس از راست به چپ است */
+}
+
+#add-address-btn {
+    margin-top: 20px;
+}
+
+/* Modal Styles for Address Form */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1001; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgba(0,0,0,0.5); /* Black w/ opacity */
+    padding-top: 60px;
+}
+
+.modal-content {
+    background-color: var(--card-background);
+    margin: 5% auto; /* 5% from the top and centered */
+    padding: 30px;
+    border: 1px solid #888;
+    width: 80%; /* Could be more responsive */
+    max-width: 600px;
+    border-radius: 10px;
+    position: relative;
+}
+
+.close-button {
+    color: #aaa;
+    position: absolute;
+    top: 15px;
+    left: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: var(--danger-color);
+    text-decoration: none;
+}
+
+/* Favorite List */
+.favorite-item {
+    flex-direction: row; /* کنار هم قرار گرفتن عکس و جزئیات */
+}
+
+.favorite-item img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-left: 20px;
+    border: 1px solid var(--border-color);
+}
+
+.favorite-item .item-details {
+    flex-grow: 1;
+}
+
+.favorite-item .item-details h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+
+.favorite-item .item-details p {
+    margin-bottom: 15px;
+}
+
+.favorite-item .item-details button {
+    margin-left: 10px;
+}
+
+.favorite-item .item-details button:first-of-type {
+    margin-left: 0; /* دکمه اول بدون فاصله سمت چپ */
+}
+
+/* Footer Styles */
+.dashboard-footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    background-color: var(--primary-color);
+    color: var(--light-text-color);
+    font-size: 0.9em;
+}
+
+/* Footer */
+footer {
+    margin-top: 8%;
+    background: #1a0f0a;
+    color: #a0a0a0;
+    padding: 50px ;
+}
+
+.footer-cols {
+    display: flex;
+    justify-content: space-between;
+}
+
+.footer-col h4 {
+    color: white;
+    margin-bottom: 20px;
+}
+
+.faq{
+    margin-top:8%;
+    padding:60px 20px;
+}
+
+.faq-container{
+    max-width:900px;
+    margin:auto;
+    background:#faf8f6;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 2px 10px #bbb5;
+}
+
+.faq-container h2{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.faq-item{
+    border-bottom:1px solid #ddd;
+}
+
+.faq-question{
+    width:100%;
+    background:none;
+    border:none;
+    padding:18px 0;
+    font-size:16px;
+    font-weight:bold;
+    display:flex;
+    justify-content:space-between;
+    cursor:pointer;
+    color:#2b1a12;
+}
+
+.faq-question span{
+    font-size:20px;
+}
+
+.faq-answer{
+    max-height:0;
+    overflow:hidden;
+    transition:0.3s;
+    color:#555;
+    line-height:1.8;
+}
+
+.faq-item.active .faq-answer{
+    max-height:200px;
+    padding-bottom:15px;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .dashboard-header {
+        flex-direction: column;
+        padding: 15px;
+    }
+    .dashboard-header h1 {
+        margin-bottom: 10px;
+    }
+    .dashboard-header nav ul {
+        flex-direction: column;
+        text-align: center;
+    }
+    .dashboard-header nav li {
+        margin: 5px 0;
+    }
+    .dashboard-main {
+        padding: 15px;
+    }
+    .dashboard-section {
+        padding: 20px;
+    }
+    .order-item, .order-tracking-item, .address-item, .favorite-item {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .order-item p, .order-tracking-item p, .address-item p {
+        text-align: center;
+        margin-left: 0;
+    }
+    .address-item button, .favorite-item .item-details button {
+        margin: 5px 0;
+        width: 100%; /* دکمه ها در موبایل عرض کامل بگیرند */
+    }
+    .favorite-item {
+        flex-direction: column;
+        text-align: center;
+    }
+    .favorite-item img {
+        margin-left: 0;
+        margin-bottom: 15px;
+    }
+    .modal-content {
+        width: 90%;
+        margin: 20% auto;
+    }
+       }
+  .footer-cols{
+    display: grid;
+
+  }
+  
+
+</style>
+<body>
+
+<header>
+    <h2>MOCHA</h2>
+
+    <!-- دکمه همبرگری -->
+    <div class="menu-toggle" id="menu-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <nav class="nav" id="nav">
+        <a href="#">خانه</a>
+        <a href="#">محصولات</a>
+        <a href="#">درباره ما</a>
+        <a href="#">تماس</a>
+
+        <div class="cart">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+
+            <span class="cart-badge">0</span>
+        </div>
+    </nav>
+</header>
+
+    <main class="dashboard-main">
+
+        <!-- بخش پروفایل کاربری -->
+        <section id="profile" class="dashboard-section">
+            <h2>پروفایل کاربری</h2>
+            <form id="profile-form">
+                <div class="form-group">
+                    <label for="name">نام و نام خانوادگی:</label>
+                    <input type="text" id="name" name="name" value="نام شما" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">ایمیل:</label>
+                    <input type="email" id="email" name="email" value="your.email@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">شماره تماس:</label>
+                    <input type="tel" id="phone" name="phone" value="09123456789" required>
+                </div>
+                <div class="form-group">
+                    <label for="address">آدرس پیش‌فرض:</label>
+                    <textarea id="address" name="address" rows="3" required>آدرس شما در اینجا</textarea>
+                </div>
+                <div class="form-group password-group">
+                    <label for="current-password">رمز عبور فعلی:</label>
+                    <input type="password" id="current-password" name="current_password" required>
+                    <label for="new-password">رمز عبور جدید:</label>
+                    <input type="password" id="new-password" name="new_password">
+                    <label for="confirm-password">تکرار رمز عبور جدید:</label>
+                    <input type="password" id="confirm-password" name="confirm_password">
+                </div>
+                <button type="submit" class="btn">ذخیره تغییرات</button>
+            </form>
+        </section>
+
+        <!-- بخش تاریخچه سفارشات -->
+        <section id="orders" class="dashboard-section">
+            <h2>تاریخچه سفارشات</h2>
+            <div class="order-list">
+                <!-- نمونه یک سفارش -->
+                <div class="order-item">
+                    <p><strong>شماره سفارش:</strong> #12345</p>
+                    <p><strong>تاریخ:</strong> 1403/02/15</p>
+                    <p><strong>وضعیت:</strong> تحویل شده</p>
+                    <p><strong>مبلغ کل:</strong> 550,000 تومان</p>
+                    <a href="#tracking" class="btn btn-small">جزئیات و پیگیری</a>
+                </div>
+                <div class="order-item">
+                    <p><strong>شماره سفارش:</strong> #12344</p>
+                    <p><strong>تاریخ:</strong> 1403/02/10</p>
+                    <p><strong>وضعیت:</strong> در حال پردازش</p>
+                    <p><strong>مبلغ کل:</strong> 320,000 تومان</p>
+                    <a href="#tracking" class="btn btn-small">جزئیات و پیگیری</a>
+                </div>
+                <!-- سفارشات بیشتر ... -->
+            </div>
+            <p class="no-orders" style="display: none;">شما هنوز سفارشی ثبت نکرده‌اید.</p>
+        </section>
+
+        <!-- بخش پیگیری سفارشات -->
+        <section id="tracking" class="dashboard-section">
+            <h2>پیگیری سفارشات</h2>
+            <div class="order-tracking-list">
+                <!-- نمونه پیگیری سفارش -->
+                <div class="order-tracking-item">
+                    <p><strong>شماره سفارش:</strong> #12345</p>
+                    <p><strong>وضعیت فعلی:</strong> در حال ارسال</p>
+                    <div class="tracking-progress">
+                        <div class="progress-bar" style="width: 75%;"></div>
+                    </div>
+                    <p><strong>مرحله فعلی:</strong> بسته‌بندی و تحویل به پست</p>
+                    <p><strong>تاریخ تخمینی تحویل:</strong> 1403/02/20</p>
+                    <a href="#" class="btn btn-small">مشاهده جزئیات کامل</a>
+                </div>
+                 <div class="order-tracking-item">
+                    <p><strong>شماره سفارش:</strong> #12344</p>
+                    <p><strong>وضعیت فعلی:</strong> در حال پردازش</p>
+                    <div class="tracking-progress">
+                        <div class="progress-bar" style="width: 30%;"></div>
+                    </div>
+                    <p><strong>مرحله فعلی:</strong> آماده‌سازی سفارش</p>
+                    <p><strong>تاریخ تخمینی تحویل:</strong> 1403/02/15</p>
+                    <a href="#" class="btn btn-small">مشاهده جزئیات کامل</a>
+                </div>
+                <!-- پیگیری سفارشات بیشتر ... -->
+            </div>
+            <p class="no-tracking" style="display: none;">هیچ سفارشی برای پیگیری وجود ندارد.</p>
+        </section>
+
+        <!-- بخش مدیریت آدرس‌ها -->
+        <section id="addresses" class="dashboard-section">
+            <h2>مدیریت آدرس‌ها</h2>
+            <div class="address-list">
+                <!-- نمونه یک آدرس -->
+                <div class="address-item">
+                    <p><strong>عنوان:</strong> خانه</p>
+                    <p><strong>آدرس:</strong> تهران، خیابان انقلاب، کوچه اول، پلاک 15، واحد 3</p>
+                    <p><strong>کد پستی:</strong> 1111111111</p>
+                    <button class="btn btn-small edit-address">ویرایش</button>
+                    <button class="btn btn-small btn-danger delete-address">حذف</button>
+                </div>
+                 <div class="address-item">
+                    <p><strong>عنوان:</strong> محل کار</p>
+                    <p><strong>آدرس:</strong> کرج، میدان اصلی، ساختمان پزشکان، طبقه 4</p>
+                    <p><strong>کد پستی:</strong> 2222222222</p>
+                    <button class="btn btn-small edit-address">ویرایش</button>
+                    <button class="btn btn-small btn-danger delete-address">حذف</button>
+                </div>
+            </div>
+            <button id="add-address-btn" class="btn">افزودن آدرس جدید</button>
+            <!-- فرم افزودن/ویرایش آدرس (به صورت پاپ‌آپ یا مخفی) -->
+            <div id="address-form-modal" class="modal" style="display: none;">
+                <div class="modal-content">
+                    <span class="close-button">&times;</span>
+                    <h3>افزودن/ویرایش آدرس</h3>
+                    <form id="address-form">
+                        <input type="hidden" id="address-id">
+                        <div class="form-group">
+                            <label for="address-title">عنوان آدرس:</label>
+                            <input type="text" id="address-title" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="address-text">آدرس:</label>
+                            <textarea id="address-text" rows="4" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="postal-code">کد پستی:</label>
+                            <input type="text" id="postal-code" required>
+                        </div>
+                        <button type="submit" class="btn">ذخیره آدرس</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- بخش لیست علاقه‌مندی‌ها -->
+        <section id="favorites" class="dashboard-section">
+            <h2>لیست علاقه‌مندی‌ها</h2>
+            <div class="favorite-list">
+                <!-- نمونه یک محصول در علاقه‌مندی‌ها -->
+                <div class="favorite-item">
+                    <img src="product-image-placeholder.jpg" alt="نام محصول">
+                    <div class="item-details">
+                        <h3>نام محصول شگفت‌انگیز</h3>
+                        <p>قیمت: 250,000 تومان</p>
+                        <button class="btn btn-small">افزودن به سبد خرید</button>
+                        <button class="btn btn-small btn-danger remove-favorite">حذف از علاقه‌مندی‌ها</button>
+                    </div>
+                </div>
+                 <div class="favorite-item">
+                    <img src="product-image-placeholder.jpg" alt="نام محصول">
+                    <div class="item-details">
+                        <h3>یک قهوه خاص دیگر</h3>
+                        <p>قیمت: 180,000 تومان</p>
+                        <button class="btn btn-small">افزودن به سبد خرید</button>
+                        <button class="btn btn-small btn-danger remove-favorite">حذف از علاقه‌مندی‌ها</button>
+                    </div>
+                </div>
+                <!-- محصولات علاقه‌مندی بیشتر ... -->
+            </div>
+            <p class="no-favorites" style="display: none;">شما هنوز محصولی را به علاقه‌مندی‌های خود اضافه نکرده‌اید.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-cols">
+            <div class="footer-col">
+                <h3>قهوه</h3>
+            </div>
+            <div class="footer-col">
+                <h4>حریم خصوصی</h4>
+                <p>شرایط استفاده</p>
+                <p>سیاست حفظ حریم خصوصی</p>
+                <p>کوکی‌ها</p>
+            </div>
+            <div class="footer-col">
+                <h4>خدمات</h4>
+                <p>فروشگاه</p>
+                <p>سفارش از قبل</p>
+                <p>منو</p>
+            </div>
+            <div class="footer-col">
+                <h4>اطلاعات</h4>
+                <p>پیدا کردن شعبه</p>
+                <p>درباره ما</p>
+                <p>داستان ما</p>
+            </div>
+            <div class="footer-col">
+                <h4>شبکه‌های اجتماعی</h4>
+                <div class="social-icons">
+                    <i class="fab fa-twitter"></i>
+                    <i class="fab fa-facebook"></i>
+                    <i class="fab fa-instagram"></i>
+                    <i class="fab fa-linkedin"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script >document.addEventListener('DOMContentLoaded', () => {
+
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('.dashboard-header nav a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                targetElement.scrollIntoView({
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+
+    // --- Profile Form Handling ---
+    const profileForm = document.getElementById('profile-form');
+    if (profileForm) {
+        profileForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const formData = new FormData(profileForm);
+            const profileData = {};
+            formData.forEach((value, key) => {
+                profileData[key] = value;
+            });
+
+            // Basic validation for password confirmation
+            const newPassword = profileData['new_password'];
+            const confirmPassword = profileData['confirm_password'];
+            if (newPassword && newPassword !== confirmPassword) {
+                alert('رمز عبور جدید با تکرار آن مطابقت ندارد.');
+                return;
+            }
+            if (newPassword && !newPassword.trim()) { // Prevent empty new password if fields are filled
+                 delete profileData.new_password;
+                 delete profileData.confirm_password;
+            }
+
+
+            console.log('Profile data to save:', profileData);
+            // In a real application, you would send this data to your server via AJAX/fetch
+            alert('تغییرات پروفایل با موفقیت ذخیره شد!');
+            // Optionally clear password fields after successful save
+            // profileForm.querySelector('#current-password').value = '';
+            // profileForm.querySelector('#new-password').value = '';
+            // profileForm.querySelector('#confirm-password').value = '';
+        });
+    }
+
+    // --- Address Management ---
+    const addAddressBtn = document.getElementById('add-address-btn');
+    const addressFormModal = document.getElementById('address-form-modal');
+    const closeButton = addressFormModal.querySelector('.close-button');
+    const addressForm = document.getElementById('address-form');
+    const addressIdInput = document.getElementById('address-id');
+    const addressTitleInput = document.getElementById('address-title');
+    const addressTextInput = document.getElementById('address-text');
+    const postalCodeInput = document.getElementById('postal-code');
+
+    let addresses = []; // Array to store addresses locally for demo purposes
+
+    // Function to render addresses
+    function renderAddresses() {
+        const addressListContainer = document.querySelector('.address-list');
+        addressListContainer.innerHTML = ''; // Clear existing list
+        if (addresses.length === 0) {
+            // Maybe show a message like "No addresses yet"
+            return;
+        }
+        addresses.forEach((addr, index) => {
+            const addressItem = document.createElement('div');
+            addressItem.classList.add('address-item');
+            addressItem.innerHTML = `
+                <p><strong>عنوان:</strong> ${addr.title}</p>
+                <p><strong>آدرس:</strong> ${addr.text}</p>
+                <p><strong>کد پستی:</strong> ${addr.postalCode}</p>
+                <button class="btn btn-small edit-address" data-index="${index}">ویرایش</button>
+                <button class="btn btn-small btn-danger delete-address" data-index="${index}">حذف</button>
+            `;
+            addressListContainer.appendChild(addressItem);
+        });
+        addAddressEventListeners(); // Re-attach event listeners after rendering
+    }
+
+    // Function to add event listeners to address buttons
+    function addAddressEventListeners() {
+        document.querySelectorAll('.edit-address').forEach(button => {
+            button.addEventListener('click', handleEditAddress);
+        });
+        document.querySelectorAll('.delete-address').forEach(button => {
+            button.addEventListener('click', handleDeleteAddress);
+        });
+    }
+
+    // Handle adding a new address or editing existing one
+    function handleAddressFormSubmit(e) {
+        e.preventDefault();
+        const newAddress = {
+            id: addressIdInput.value || Date.now(), // Use existing ID or generate new one
+            title: addressTitleInput.value,
+            text: addressTextInput.value,
+            postalCode: postalCodeInput.value
+        };
+
+        if (addressIdInput.value) {
+            // Editing existing address
+            const index = addresses.findIndex(addr => addr.id == addressIdInput.value);
+            if (index !== -1) {
+                addresses[index] = newAddress;
+            }
+        } else {
+            // Adding new address
+            addresses.push(newAddress);
+        }
+
+        renderAddresses();
+        addressFormModal.style.display = 'none'; // Hide modal
+        addressForm.reset(); // Reset form
+        addressIdInput.value = ''; // Clear hidden ID
+    }
+
+    // Handle edit button click
+    function handleEditAddress(e) {
+        const index = parseInt(e.target.getAttribute('data-index'), 10);
+        const addressToEdit = addresses[index];
+        addressIdInput.value = addressToEdit.id;
+        addressTitleInput.value = addressToEdit.title;
+        addressTextInput.value = addressToEdit.text;
+        postalCodeInput.value = addressToEdit.postalCode;
+        addressFormModal.style.display = 'block';
+    }
+
+    // Handle delete button click
+    function handleDeleteAddress(e) {
+        const index = parseInt(e.target.getAttribute('data-index'), 10);
+        if (confirm('آیا از حذف این آدرس مطمئن هستید؟')) {
+            addresses.splice(index, 1);
+            renderAddresses();
+        }
+    }
+
+    // Show modal for adding new address
+    if (addAddressBtn && addressFormModal) {
+        addAddressBtn.addEventListener('click', () => {
+            addressForm.reset();
+            addressIdInput.value = ''; // Ensure it's empty for adding new
+            addressFormModal.style.display = 'block';
+        });
+    }
+
+    // Close modal
+    if (closeButton && addressFormModal) {
+        closeButton.addEventListener('click', () => {
+            addressFormModal.style.display = 'none';
+            addressForm.reset();
+            addressIdInput.value = '';
+        });
+    }
+
+    // Handle form submission for address modal
+    if (addressForm) {
+        addressForm.addEventListener('submit', handleAddressFormSubmit);
+    }
+
+    // Initialize with dummy data (replace with actual data loading)
+    addresses = [
+        { id: Date.now() + 1, title: 'خانه', text: 'تهران، خیابان انقلاب، کوچه اول، پلاک 15، واحد 3', postalCode: '1111111111' },
+        { id: Date.now() + 2, title: 'محل کار', text: 'کرج، میدان اصلی، ساختمان پزشکان، طبقه 4', postalCode: '2222222222' }
+    ];
+    renderAddresses();
+
+
+    // --- Placeholder for Order History, Tracking, and Favorites ---
+    // In a real app, you would fetch this data from your server using AJAX/fetch
+    // and then dynamically create the HTML elements to display them.
+
+    // Example: Function to check and display empty messages
+    function checkEmptyStates() {
+        if (document.querySelector('.order-item') === null) {
+            document.querySelector('.no-orders').style.display = 'block';
+        }
+        if (document.querySelector('.order-tracking-item') === null) {
+            document.querySelector('.no-tracking').style.display = 'block';
+        }
+        if (document.querySelector('.favorite-item') === null) {
+            document.querySelector('.no-favorites').style.display = 'block';
+        }
+    }
+    checkEmptyStates();
+
+    // Example: Simulate adding to favorites (would need actual product data)
+    document.querySelectorAll('.favorite-item .remove-favorite').forEach(button => {
+        button.addEventListener('click', function() {
+            if (confirm('آیا از حذف این محصول از علاقه‌مندی‌ها مطمئن هستید؟')) {
+                this.closest('.favorite-item').remove();
+                checkEmptyStates(); // Check if list becomes empty
+            }
+        });
+    });
+     document.querySelectorAll('.favorite-item .btn-small:not(.btn-danger)').forEach(button => {
+        button.addEventListener('click', function() {
+           alert('محصول به سبد خرید اضافه شد!');
+           // Add logic here to add to cart
+        });
+    });
+
+});
+</script>
+</script>
+<script>const menuToggle = document.getElementById("menu-toggle");
+const nav = document.getElementById("nav");
+
+menuToggle.addEventListener("click", () => {
+    nav.classList.toggle("active");
+});
+
+</script>
+</body>
+</html>
